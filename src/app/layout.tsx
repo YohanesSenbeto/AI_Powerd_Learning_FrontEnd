@@ -6,6 +6,7 @@ import SupabaseProvider from "@/context/AuthContext"; // <-- Import
 import { Toaster } from "sonner";
 import QueryProvider from "@/context/QueryProvider"; // <-- Import
 import Navbar from "@/components/Navbar";
+import { ThemeProvider } from "next-themes";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -19,16 +20,23 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en">
+        <html lang="en" suppressHydrationWarning>
             <body className={inter.className}>
-                <SupabaseProvider>
-                    <QueryProvider>
-                        <Navbar /> {/* <-- Add the Navbar here */}
-                        <main>{children}</main>{" "}
-                        {/* <-- Wrap children in <main> */}
-                        <Toaster richColors position="top-right" />
-                    </QueryProvider>
-                </SupabaseProvider>
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="system"
+                    enableSystem
+                    disableTransitionOnChange
+                >
+                    <SupabaseProvider>
+                        <QueryProvider>
+                            <Navbar /> {/* <-- Add the Navbar here */}
+                            <main>{children}</main>{" "}
+                            {/* <-- Wrap children in <main> */}
+                            <Toaster richColors position="top-right" />
+                        </QueryProvider>
+                    </SupabaseProvider>
+                </ThemeProvider>
             </body>
         </html>
     );

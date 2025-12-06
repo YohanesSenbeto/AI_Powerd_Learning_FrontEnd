@@ -236,10 +236,10 @@ export default function AIMentorChat() {
     }, [messages]);
 
     return (
-        <div className="flex h-[calc(100vh-200px)]">
+        <div className="flex h-[calc(100vh-200px)] relative">
             {/* Chat History Sidebar */}
             {showHistory && (
-                <div className="w-64 border-r bg-background/95 p-4">
+                <div className="absolute inset-0 z-50 bg-background md:relative md:inset-auto md:z-auto w-full md:w-64 border-r p-4">
                     <div className="flex items-center justify-between mb-4">
                         <h3 className="font-semibold">{t("chatHistory")}</h3>
                         <Button

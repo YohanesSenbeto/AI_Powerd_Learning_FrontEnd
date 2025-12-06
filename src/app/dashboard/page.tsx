@@ -26,6 +26,7 @@ export default function DashboardPage() {
     const [deletingId, setDeletingId] = useState<string | null>(null);
     const [searchTerm, setSearchTerm] = useState("");
     const [currentView, setCurrentView] = useState("chat");
+    const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
     useEffect(() => {
         if (!authLoading && !user) router.push("/login");
@@ -163,11 +164,22 @@ export default function DashboardPage() {
                     onLogout={handleLogout}
                     currentView={currentView}
                     setCurrentView={setCurrentView}
+                    collapsed={sidebarCollapsed}
+                    setCollapsed={setSidebarCollapsed}
                 />
-                <MobileNav onLogout={handleLogout} />
 
-                <main className="mx-auto max-w-4xl px-4 pb-24 pt-8 md:ml-72 md:pt-12">
-                    <Header user={user} />
+                <MobileNav
+                    onLogout={handleLogout}
+                    currentView={currentView}
+                    setCurrentView={setCurrentView}
+                />
+
+                <main
+                    className={`mx-auto max-w-4xl px-4 pb-24 pt-8 md:pt-12 transition-all duration-300 ${
+                        sidebarCollapsed ? "md:ml-16" : "md:ml-72"
+                    }`}
+                >
+                    <Header user={user} currentView={currentView} />
                     {renderMainContent()}
                 </main>
             </div>
